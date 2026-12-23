@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmuOS · A controller-first game launcher for Android</title>
+<meta name="description" content="EmuOS turns your Android phone, handheld or TV box into a console-style game library. Coming soon on Google Play.">
+<meta property="og:title" content="EmuOS">
+<meta property="og:description" content="A controller-first game launcher for Android. Coming soon on Google Play.">
+<meta property="og:image" content="screenshots/home.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0e0f13; --surface: #1b1d24; --hi: #262934; --line: #2f3340;
+    --text: #f2f3f5; --dim: #9aa0aa; --accent: #3d7bff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: rgba(14, 15, 19, .85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+  header img { width: 32px; height: 32px; }
+  header strong { font-size: 19px; }
+  header nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  header nav a { color: var(--dim); }
+  header nav a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 72px 0 40px; text-align: center; }
+  .hero img.logo { width: 88px; height: 88px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.1; margin: 20px 0 14px; letter-spacing: -.5px; }
+  .hero p { color: var(--dim); font-size: 19px; max-width: 680px; margin: 0 auto; }
+  .badge { display: inline-block; margin-top: 26px; padding: 8px 16px; border-radius: 999px; background: var(--hi); color: var(--text); font-weight: 600; font-size: 15px; }
+  .actions { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 16px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  .btn.primary { background: var(--text); color: var(--bg); }
+  .btn.ghost { background: var(--hi); color: var(--text); }
+  .shot-main { margin: 48px auto 0; max-width: 1000px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .5); cursor: zoom-in; }
+  .shot-main img { display: block; width: 100%; height: auto; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  section > .wrap > p.lead { color: var(--dim); margin: 0 0 32px; max-width: 720px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .feature { background: var(--surface); border-radius: 16px; padding: 22px; }
+  .feature h3 { font-size: 18px; margin: 0 0 6px; }
+  .feature p { margin: 0; color: var(--dim); font-size: 15px; }
+  kbd { display: inline-block; padding: 0 7px; border-radius: 6px; background: var(--hi); color: var(--text); font: 600 13px/1.6 system-ui, sans-serif; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .gallery figure { margin: 0; }
+  .gallery button { display: block; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: none; cursor: zoom-in; width: 100%; }
+  .gallery img { display: block; width: 100%; height: auto; }
+  .gallery figcaption { color: var(--dim); font-size: 14px; margin-top: 8px; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; margin: 0; }
+  .steps li { background: var(--surface); border-radius: 16px; padding: 22px; color: var(--dim); font-size: 15px; }
+  .steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .steps li strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 4px; }
+
+  .faq details { background: var(--surface); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details p { color: var(--dim); margin: 10px 0 0; }
+
+  .cta { text-align: center; }
+  .cta p { color: var(--dim); max-width: 640px; margin: 0 auto 24px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--dim); font-size: 14px; }
+  footer p { margin: 6px 0; }
+
+  dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog::backdrop { background: rgba(0, 0, 0, .88); }
+  dialog img { display: block; max-width: 96vw; max-height: 92vh; border-radius: 12px; cursor: zoom-out; }
+
+  @media (max-width: 640px) {
+    header nav { display: none; }
+    .hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="icon.svg" alt="">
+    <strong>EmuOS</strong>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/stefanopascazi/emuos-community/issues">Issues</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="icon.svg" alt="EmuOS icon">
+      <h1>Your Android device,<br>as a game console.</h1>
+      <p>EmuOS is a controller-first launcher that brings all your games together in one console-style library, with covers and artwork, and starts them in the emulators you already use.</p>
+      <span class="badge">Coming soon on Google Play</span>
+      <div class="actions">
+        <a class="btn primary" href="#screenshots">See it in action</a>
+        <a class="btn ghost" href="https://github.com/stefanopascazi/emuos-community/issues/new/choose">Report an issue or suggest a feature</a>
+      </div>
+      <div class="shot-main" data-full="screenshots/home.jpg"><img src="screenshots/home.jpg" alt="EmuOS home screen with recently played games" width="1600" height="716"></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="lead">EmuOS doesn't emulate anything. It's a light, fast layer between you and your emulators, built to be used from the couch with a controller.</p>
+      <div class="features">
+        <div class="feature"><h3>Controller first</h3><p>D-pad to move, <kbd>A</kbd> to confirm, <kbd>B</kbd> to go back, <kbd>L1</kbd>/<kbd>R1</kbd> to switch tabs. Touch always works too, and nothing is drawn over the screen.</p></div>
+        <div class="feature"><h3>Jump by first letter</h3><p>Press <kbd>L2</kbd>/<kbd>R2</kbd> to jump to the previous or next initial. Big libraries take a few presses, not a long scroll.</p></div>
+        <div class="feature"><h3>One library, 49 platforms</h3><p>Sony, Sega, NEC, SNK, Atari, arcade and many more systems, read from the usual ROM folder layout. Multi-disc games and arcade sets are handled for you.</p></div>
+        <div class="feature"><h3>Covers and backgrounds</h3><p>Box art, title screens and snapshots are downloaded over Wi-Fi from libretro-thumbnails and kept inside EmuOS.</p></div>
+        <div class="feature"><h3>Your emulators, your choice</h3><p>Works with RetroArch, DuckStation and ARMSX2. Choose the emulator per console or per game, and a separate games folder per emulator if you need one.</p></div>
+        <div class="feature"><h3>Row or grid</h3><p>Pick a horizontal row or a vertical grid for each platform. Smooth even with thousands of games.</p></div>
+        <div class="feature"><h3>Search everywhere</h3><p>Type part of a title and find it across every platform at once.</p></div>
+        <div class="feature"><h3>Play stats</h3><p>Time played per game and per console, with totals for the last 7 and 30 days.</p></div>
+        <div class="feature"><h3>Profiles</h3><p>Each player has their own recently played games, stats, emulator choices, theme and apps.</p></div>
+        <div class="feature"><h3>Send games over Wi-Fi</h3><p>Open an address in your PC browser and drag your games in. They go straight into the right console folder, with no cable.</p></div>
+        <div class="feature"><h3>Android apps too</h3><p>Pin your Android games and media apps next to your emulated games.</p></div>
+        <div class="feature"><h3>Light and private</h3><p>The app is under 1 MB and starts in about 360 ms. No ads, no tracking, and no access to all your files: you choose the folders.</p></div>
+        <div class="feature"><h3>Themes and five languages</h3><p>Dark themes, adjustable interface size, and English, Italian, French, Spanish and German.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="lead">Taken on a phone in landscape. Click a screenshot to enlarge it.</p>
+      <div class="gallery">
+        <figure><button data-full="screenshots/game.jpg"><img src="screenshots/game.jpg" alt="Game details with background art" loading="lazy" width="1600" height="716"></button><figcaption>Game details with background art</figcaption></figure>
+        <figure><button data-full="screenshots/games-grid.jpg"><img src="screenshots/games-grid.jpg" alt="Arcade games in grid layout" loading="lazy" width="1600" height="716"></button><figcaption>Grid layout, jump by first letter with L2/R2</figcaption></figure>
+        <figure><button data-full="screenshots/search.jpg"><img src="screenshots/search.jpg" alt="Search results" loading="lazy" width="1600" height="716"></button><figcaption>Search across every platform</figcaption></figure>
+        <figure><button data-full="screenshots/stats.jpg"><img src="screenshots/stats.jpg" alt="Play statistics" loading="lazy" width="1600" height="716"></button><figcaption>Play stats</figcaption></figure>
+        <figure><button data-full="screenshots/settings.jpg"><img src="screenshots/settings.jpg" alt="Settings" loading="lazy" width="1600" height="716"></button><figcaption>Settings</figcaption></figure>
+        <figure><button data-full="screenshots/transfer.jpg"><img src="screenshots/transfer.jpg" alt="Wi-Fi transfer from a PC" loading="lazy" width="1600" height="716"></button><figcaption>Send games from your PC over Wi-Fi</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="lead">Set up once, then just pick up the controller.</p>
+      <ol class="steps">
+        <li><strong>Install an emulator</strong>RetroArch, DuckStation or ARMSX2, from the Play Store or the official sites.</li>
+        <li><strong>Choose your ROM folder</strong>EmuOS can create a subfolder for each console. Use the same folder in your emulators.</li>
+        <li><strong>Add your games</strong>Copy them into the console folders, or send them from your PC over Wi-Fi.</li>
+        <li><strong>Play</strong>Pick a game and press <kbd>A</kbd>. When you close it, you're back in EmuOS.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <details><summary>Does EmuOS include games or BIOS files?</summary><p>No. EmuOS doesn't include, sell or download games or BIOS files. You use your own legally obtained files.</p></details>
+      <details><summary>Is EmuOS an emulator?</summary><p>No. EmuOS is a launcher: it organizes your library and starts each game in an emulator you install separately, such as RetroArch, DuckStation or ARMSX2.</p></details>
+      <details><summary>Will it be free?</summary><p>Yes. Everything available today is free and will stay free. An optional tip to support development will be available on Google Play.</p></details>
+      <details><summary>Which devices are supported?</summary><p>Android 8.0 or newer: phones, tablets, Android handhelds and TV boxes. A controller is recommended, but touch works everywhere.</p></details>
+      <details><summary>When will it be available?</summary><p>EmuOS is being tested and polished, and will be published on Google Play soon. Watch this repository to be notified.</p></details>
+      <details><summary>Where is the source code?</summary><p>The source code is private. This repository is for news, bug reports and feature requests.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Help shape EmuOS</h2>
+      <p>Found a bug, or missing a console, an emulator or a feature? Open an issue: it's the fastest way to reach the developer and make EmuOS better for everyone.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/stefanopascazi/emuos-community/issues/new?template=bug_report.yml">Report a bug</a>
+        <a class="btn ghost" href="https://github.com/stefanopascazi/emuos-community/issues/new?template=feature_request.yml">Suggest a feature</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Stefano Pascazi. All rights reserved.</p>
+    <p>Console icons: Systematic theme by Baxy (libretro/retroarch-assets), CC BY 4.0. Covers and screenshots: libretro-thumbnails.</p>
+    <p>Game titles, covers and console names belong to their respective owners. EmuOS is not affiliated with any console maker or game publisher.</p>
+  </div>
+</footer>
+
+<dialog id="viewer"><img alt=""></dialog>
+<script>
+  // Lightbox: click a screenshot to enlarge it, click or Esc to close.
+  const viewer = document.getElementById("viewer");
+  const big = viewer.querySelector("img");
+  document.querySelectorAll("[data-full]").forEach((el) => {
+    el.addEventListener("click", () => {
+      big.src = el.dataset.full;
+      big.alt = el.querySelector("img").alt;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener("click", () => viewer.close());
+</script>
+</body>
+</html>

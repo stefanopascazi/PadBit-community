@@ -1,0 +1,58 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Games
+        2. Choose PlayStation
+        3. Press A on a game
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      placeholder: e.g. Retroid Pocket 5, realme GT, Nvidia Shield
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: e.g. Android 14
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EmuOS version
+      description: Settings › About
+  - type: input
+    id: emulator
+    attributes:
+      label: Emulator and console involved (if any)
+      placeholder: e.g. RetroArch 1.22 with snes9x, DuckStation
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input
+      options:
+        - Built-in controller (handheld)
+        - Bluetooth or USB controller
+        - Touch only
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: Please don't attach or link game files.

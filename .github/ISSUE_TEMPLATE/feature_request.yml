@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an idea, a console or an emulator to support
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like EmuOS to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: How do you play, and what is missing today?
+  - type: input
+    id: device
+    attributes:
+      label: Device you play on
+      placeholder: e.g. Ayn Odin 2, Android TV box
